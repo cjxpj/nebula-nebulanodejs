@@ -2,7 +2,7 @@
 
 在词库中嵌入 Node.js 运行时：执行 JS 代码、求值表达式、读写全局变量、调用 JS 函数与模块，并让 Node.js 与词库互相回调的扩展库。
 
-- 版本：1.0.0
+- 版本：1.0.1
 - 地址：`github.com/cjxpj/nebula-nebulanodejs`
 - 依赖：系统已安装 Node.js（`node` 在 PATH，或用 `$nebulanodejs.设置程序$` 指定可执行文件；建议 Node.js 18+）
 
@@ -45,7 +45,7 @@ Node.js 默认占用标准输出做通信，`console.log` / `process.stdout.writ
 | `$nebulanodejs.执行回调 代码 参数JSON 回调 [超时毫秒]$` | 执行 JS 代码块并把词库回调注入为 `callback` 函数（返回 Promise） |
 | `$nebulanodejs.求值 表达式 [超时毫秒]$` | 求值 JS 表达式并返回结果 |
 | `$nebulanodejs.获取全局 名称 [超时毫秒]$` | 读取 `globalThis` 全局变量，`名称` 支持点路径（如 `Math.PI`） |
-| `$nebulanodejs.设置全局 名称 值 [超时毫秒]$` | 设置 `globalThis` 全局变量（单个键；值为 `[空]` / `null` 时删除） |
+| `$nebulanodejs.设置全局 名称 值 [超时毫秒]$` | 设置 `globalThis` 全局变量（单个键；值为 `null` 时删除） |
 | `$nebulanodejs.全局 [超时毫秒]$` | 读取 `globalThis` 快照：普通值按 JSON 返回，函数、循环引用等以引用对象返回 |
 | `$nebulanodejs.调用 目标 [参数JSON] [超时毫秒]$` | 调用 JS 函数：`目标` 可为全局名 / 点路径（如 `Math.max`）或函数引用对象 |
 | `$nebulanodejs.调用回调 目标 参数JSON 回调 [超时毫秒]$` | 调用 JS 函数并把词库回调作为实参传入；参数里写 `"@回调"` 可指定位置 |
