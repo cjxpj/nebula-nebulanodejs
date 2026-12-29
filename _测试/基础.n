@@ -1,18 +1,18 @@
 $引入 nebulanodejs$
 
-[函数]翻倍 值
+[函数]翻倍 值=数值
 [%值%*2]
 
-[函数]收到回调 值
+[函数]收到回调 值=数值
 $断言 相等 %值% 7$
 倍:$翻倍 %值%$
 $断言 相等 %倍% 14$
 "已收到"
 
-[函数]收到事件 值
+[函数]收到事件 值=数值
 [%值%*2]
 
-[函数]重入回调 值
+[函数]重入回调 值=数值
 和:$nebulanodejs.执行 "return 40 + 2"$
 [%值%+%和%]
 
@@ -20,7 +20,7 @@ $断言 相等 %倍% 14$
 $nebulanodejs.执行 "throw new Error('示例错误')"$
 
 [函数]调用不存在
-$nebulanodejs.调用 "no_such_fn" []$
+$nebulanodejs.调用 no_such_fn []$
 
 [函数]慢调用
 $nebulanodejs.执行 "return new Promise(r => setTimeout(() => r(1), 400))" [] 50$
@@ -41,32 +41,32 @@ $断言 相等 %对象.列表% [1,2,3]$
 如果:%空值%!=
     $报错 "nebulanodejs：undefined 应返回空串，实际：%空值%"$
 如果尾
-$nebulanodejs.执行 "console.log('日志帧')" []$
+$nebulanodejs.执行 console.log('日志帧') []$
 
 [测试]全局变量
-$nebulanodejs.设置全局 "factor" 3$
+$nebulanodejs.设置全局 factor 3$
 值:$nebulanodejs.求值 "factor * 2"$
 $断言 相等 %值% 6$
 全:$nebulanodejs.全局$
 $断言 相等 %全.factor% 3$
-$nebulanodejs.设置全局 "中文名" 9$
+$nebulanodejs.设置全局 中文名 9$
 全2:$nebulanodejs.全局$
 $断言 相等 %全2.中文名% 9$
 $nebulanodejs.执行 "globalThis.cfg = { name: '星云' }"$
-名:$nebulanodejs.获取全局 "cfg.name"$
+名:$nebulanodejs.获取全局 cfg.name$
 $断言 相等 %名% 星云$
 $nebulanodejs.执行 "delete globalThis.cfg"$
-缺:$nebulanodejs.获取全局 "不存在的全局"$
+缺:$nebulanodejs.获取全局 不存在的全局$
 $断言 相等 %缺% ""$
 $nebulanodejs.执行 "sloppy_global = 123"$
-松:$nebulanodejs.获取全局 "sloppy_global"$
+松:$nebulanodejs.获取全局 sloppy_global$
 $断言 相等 %松% 123$"
 
 [测试]函数调用与引用
 $nebulanodejs.执行 "globalThis.add = (a, b) => a + b"$
-和:$nebulanodejs.调用 "add" [1,2]$
+和:$nebulanodejs.调用 add [1,2]$
 $断言 相等 %和% 3$
-最:$nebulanodejs.调用 "Math.max" [3,9]$
+最:$nebulanodejs.调用 Math.max [3,9]$
 $断言 相等 %最% 9$
 乘:$nebulanodejs.求值 "(x) => x * 2"$
 积:$nebulanodejs.调用 %乘% [21]$
@@ -77,12 +77,12 @@ $断言 相等 %双% 10$
 
 [测试]回调
 $nebulanodejs.执行 "globalThis.call_it = (value, fn) => fn(value)"$
-果:$nebulanodejs.调用回调 "call_it" [7] %函数@收到回调%$
+果:$nebulanodejs.调用回调 call_it [7] %函数@收到回调%$
 $断言 相等 %果% 已收到$
 果2:$nebulanodejs.执行回调 "return await callback(7)" [] %函数@收到回调%$
 $断言 相等 %果2% 已收到$
 $nebulanodejs.执行 "globalThis.call_first = (fn, value) => fn(value)"$
-果3:$nebulanodejs.调用回调 "call_first" ["@回调",7] %函数@收到回调%$
+果3:$nebulanodejs.调用回调 call_first ["@回调",7] %函数@收到回调%$
 $断言 相等 %果3% 已收到$
 
 [测试]注册回调与重入
@@ -92,32 +92,32 @@ $断言 相等 %回% 198$
 $nebulanodejs.注销回调 事件$
 $断言抛错 %函数@触发未注册回调% 未注册回调$
 $nebulanodejs.执行 "globalThis.chain = (x, f) => f(x)"$
-果:$nebulanodejs.调用回调 "chain" [1] %函数@重入回调%$
+果:$nebulanodejs.调用回调 chain [1] %函数@重入回调%$
 $断言 相等 %果% 43$
 
 [函数]触发未注册回调
 $nebulanodejs.执行 "return await nebula.call('事件', 1)"$
 
 [函数]要求不存在
-$nebulanodejs.要求 "no_such_module_xyz"$
+$nebulanodejs.要求 no_such_module_xyz$
 
 [测试]模块与路径
 路:$nebulanodejs.设置路径 %库目录%/_测试/资源$
 $断言 包含 %路% 资源$
-模:$nebulanodejs.要求 "样例"$
+模:$nebulanodejs.要求 样例$
 和:$nebulanodejs.调用 %模.加% [2,3]$
 $断言 相等 %和% 5$
 对:$nebulanodejs.调用 %模.对象% []$
 $断言 相等 %对.名称% 星云$
 果:$nebulanodejs.调用回调 %模.回调% [7] %函数@收到回调%$
 $断言 相等 %果% 已收到$
-esm:$nebulanodejs.要求 "模块.mjs"$
+esm:$nebulanodejs.要求 模块.mjs$
 esm倍:$nebulanodejs.调用 %esm.双倍% [21]$
 $断言 相等 %esm倍% 42$
 空:
 默认路:$nebulanodejs.设置路径 %空%$
 如果:%默认路%==
-    $报错 "nebulanodejs：恢复默认路径失败"$
+    $报错 nebulanodejs：恢复默认路径失败$
 
 [测试]生命周期
 信:$nebulanodejs.启动$
@@ -138,7 +138,7 @@ $断言 相等 %态2.已启动% false$
 [测试]关闭与重启
 $nebulanodejs.设置路径 %库目录%/_测试/资源$
 $nebulanodejs.关闭$
-模:$nebulanodejs.要求 "样例"$
+模:$nebulanodejs.要求 样例$
 和:$nebulanodejs.调用 %模.加% [2,3]$
 $断言 相等 %和% 5$
 $nebulanodejs.关闭$
