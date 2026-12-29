@@ -2,7 +2,7 @@
 
 在词库中嵌入 Node.js 运行时：执行 JS 代码、求值表达式、读写全局变量、调用 JS 函数与模块，并让 Node.js 与词库互相回调的扩展库。
 
-- 版本：1.0.1
+- 版本：1.0.2
 - 地址：`github.com/cjxpj/nebula-nebulanodejs`
 - 依赖：系统已安装 Node.js（`node` 在 PATH，或用 `$nebulanodejs.设置程序$` 指定可执行文件；建议 Node.js 18+）
 
