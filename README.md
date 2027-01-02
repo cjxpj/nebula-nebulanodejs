@@ -2,17 +2,28 @@
 
 在词库中嵌入 Node.js 运行时：执行 JS 代码、求值表达式、读写全局变量、调用 JS 函数与模块，并让 Node.js 与词库互相回调的扩展库。
 
-- 版本：1.0.3
+- 版本：1.0.4
 - 地址：`github.com/cjxpj/nebula-nebulanodejs`
+- 适配：星云引擎适配版本 8
 - 依赖：系统已安装 Node.js（`node` 在 PATH，或用 `$nebulanodejs.设置程序$` 指定可执行文件；建议 Node.js 18+）
+- 许可：MIT
 
-## 引入
+## 功能特性
+
+- **常驻桥接**：`资源/桥.js` 拉起 Node.js 子进程，标准输入 / 输出换行 JSON 通信，首次调用自动启动
+- **双向互操作**：执行（支持 `await`）/ 求值 / 读写 `globalThis` / 调用 JS 函数与 npm 模块（ESM 自动走动态 `import()`），词库与 Node.js 互相回调（Promise 化）
+- **结构化值转换**：JSON ↔ JS 按规范转换，`Date` / `Map` / `Set` / `Error` 有映射规则，函数、`Buffer`、`Promise` 等以引用对象往返传递
+- **可捕获超时**：默认 30000ms，超时抛 `nebulanodejs：等待 Node.js 响应超时（N 毫秒）`
+
+## 安装
+
+面板「库管理」搜索安装本库，然后在词库中引入（函数统一写 `$nebulanodejs.函数$`）：
 
 ```n
 $引入 nebulanodejs$
 ```
 
-函数统一写 `$nebulanodejs.函数$`。库内部通过 `资源/桥.js` 启动常驻 Node.js 子进程，用标准输入 / 输出上的换行 JSON 通信；首次调用时自动启动，也可显式 `$nebulanodejs.启动$`。
+库内部通过 `资源/桥.js` 启动常驻 Node.js 子进程，用标准输入 / 输出上的换行 JSON 通信；首次调用时自动启动，也可显式 `$nebulanodejs.启动$`。
 
 ## 快速开始
 
@@ -101,3 +112,7 @@ $nebulanodejs.关闭$
 - `$nebulanodejs.全局$` 会包含 Node.js 标准全局对象（`process`、`console` 等），结果较大且含循环引用；只读少数变量时优先用 `获取全局`。
 - 同一库同一时间只有一个桥接进程；`设置程序` 在运行中修改会先关闭旧进程，下次调用重启生效。
 - 详见库文档：`管理面板/文档/`；回归用例：`_测试/基础.n`。
+
+## 许可
+
+MIT，详见 [LICENSE](LICENSE)。
