@@ -4,7 +4,7 @@
 
 - 版本：2.0.0
 - 地址：`github.com/cjxpj/nebula-nebulanodejs`
-- 适配：星云引擎适配版本 8
+- 适配：星云引擎适配版本 9
 - 依赖：系统已安装 Node.js（`node` 在 PATH，或用 `$nebulanodejs.设置程序$` 指定可执行文件；建议 Node.js 18+）
 - 许可：MIT
 
